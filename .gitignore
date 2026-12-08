@@ -1,0 +1,12 @@
+node_modules/
+.env
+.DS_Store
+npm-debug.log*
+
+# Local database backups
+data/church-backup.db
+data/church-backup.db
+
+church-site-v2/
+
+data/church.db*
