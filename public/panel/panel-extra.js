@@ -661,7 +661,196 @@
       showMessage(err.message, 'error');
     }
   }
+  function rosterInput(value, max, placeholder) {
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.maxLength = max;
+    input.value = value || '';
+    if (placeholder) input.placeholder = placeholder;
+    return input;
+  }
 
+  function rosterField(labelText, control) {
+    const label = el('label', null, labelText);
+    label.appendChild(control);
+    return label;
+  }
+
+  function addRosterRow(list, role, name) {
+    const row = el('div', 'roster-row');
+    const roleInput = rosterInput(role, 40, 'Role');
+    roleInput.className = 'rs-role';
+    const nameInput = rosterInput(name, 60, 'Name');
+    nameInput.className = 'rs-name';
+    row.appendChild(roleInput);
+    row.appendChild(nameInput);
+    row.appendChild(makeButton('Remove', 'btn btn-small btn-danger', () => row.remove()));
+    list.appendChild(row);
+  }
+
+  function addHelperRow(list, name) {
+    const row = el('div', 'roster-row');
+    const nameInput = rosterInput(name, 60, 'Helper name');
+    nameInput.className = 'rs-helper';
+    row.appendChild(nameInput);
+    row.appendChild(makeButton('Remove', 'btn btn-small btn-danger', () => row.remove()));
+    list.appendChild(row);
+  }
+
+  async function loadRoster() {
+    const root = $('tab-roster');
+    root.textContent = '';
+    root.appendChild(el('h2', null, 'Sunday Roster'));
+    root.appendChild(el('p', 'hint', 'Change the names, then press Save. The home page updates straight away.'));
+    let data;
+    try {
+      data = await api('GET', '/api/admin/roster');
+    } catch (err) {
+      showMessage(err.message, 'error');
+      return;
+    }
+
+    const form = el('form', 'card form');
+    const title = rosterInput(data.title, 80);
+    const date = rosterInput(data.date, 40, 'For example: December 21st 2026');
+    form.appendChild(rosterField('Heading', title));
+    form.appendChild(rosterField('Date', date));
+
+    form.appendChild(el('h3', 'sub-heading', 'Roles and names'));
+    const rows = el('div', 'roster-rows');
+    data.items.forEach((row) => addRosterRow(rows, row.role, row.name));
+    form.appendChild(rows);
+    form.appendChild(makeButton('Add a role', 'btn btn-small', () => addRosterRow(rows, '', '')));
+
+    form.appendChild(el('h3', 'sub-heading', 'Helpers'));
+    const helperRows = el('div', 'roster-rows');
+    data.helpers.forEach((name) => addHelperRow(helperRows, name));
+    form.appendChild(helperRows);
+    form.appendChild(makeButton('Add a helper', 'btn btn-small', () => addHelperRow(helperRows, '')));
+
+    const actions = el('div', 'form-actions');
+    const save = el('button', 'btn btn-primary', 'Save roster');
+    save.type = 'submit';
+    actions.appendChild(save);
+    form.appendChild(actions);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      save.disabled = true;
+      try {
+        await api('PUT', '/api/admin/roster', {
+          title: title.value,
+          date: date.value,
+          items: Array.from(rows.querySelectorAll('.roster-row')).map((row) => ({
+            role: row.querySelector('.rs-role').value,
+            name: row.querySelector('.rs-name').value
+          })),
+          helpers: Array.from(helperRows.querySelectorAll('.rs-helper')).map((input) => input.value)
+        });
+        showMessage('Saved. The roster on the home page is updated.', 'success');
+      } catch (err) {
+        showMessage(err.message, 'error');
+      } finally {
+        save.disabled = false;
+      }
+    });
+    root.appendChild(form);
+  }
+    function rosterInput(value, max, placeholder) {
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.maxLength = max;
+    input.value = value || '';
+    if (placeholder) input.placeholder = placeholder;
+    return input;
+  }
+
+  function rosterField(labelText, control) {
+    const label = el('label', null, labelText);
+    label.appendChild(control);
+    return label;
+  }
+
+  function addRosterRow(list, role, name) {
+    const row = el('div', 'roster-row');
+    const roleInput = rosterInput(role, 40, 'Role');
+    roleInput.className = 'rs-role';
+    const nameInput = rosterInput(name, 60, 'Name');
+    nameInput.className = 'rs-name';
+    row.appendChild(roleInput);
+    row.appendChild(nameInput);
+    row.appendChild(makeButton('Remove', 'btn btn-small btn-danger', () => row.remove()));
+    list.appendChild(row);
+  }
+
+  function addHelperRow(list, name) {
+    const row = el('div', 'roster-row');
+    const nameInput = rosterInput(name, 60, 'Helper name');
+    nameInput.className = 'rs-helper';
+    row.appendChild(nameInput);
+    row.appendChild(makeButton('Remove', 'btn btn-small btn-danger', () => row.remove()));
+    list.appendChild(row);
+  }
+
+  async function loadRoster() {
+    const root = $('tab-roster');
+    root.textContent = '';
+    root.appendChild(el('h2', null, 'Sunday Roster'));
+    root.appendChild(el('p', 'hint', 'Change the names, then press Save. The home page updates straight away.'));
+    let data;
+    try {
+      data = await api('GET', '/api/admin/roster');
+    } catch (err) {
+      showMessage(err.message, 'error');
+      return;
+    }
+
+    const form = el('form', 'card form');
+    const title = rosterInput(data.title, 80);
+    const date = rosterInput(data.date, 40, 'For example: December 21st 2026');
+    form.appendChild(rosterField('Heading', title));
+    form.appendChild(rosterField('Date', date));
+
+    form.appendChild(el('h3', 'sub-heading', 'Roles and names'));
+    const rows = el('div', 'roster-rows');
+    data.items.forEach((row) => addRosterRow(rows, row.role, row.name));
+    form.appendChild(rows);
+    form.appendChild(makeButton('Add a role', 'btn btn-small', () => addRosterRow(rows, '', '')));
+
+    form.appendChild(el('h3', 'sub-heading', 'Helpers'));
+    const helperRows = el('div', 'roster-rows');
+    data.helpers.forEach((name) => addHelperRow(helperRows, name));
+    form.appendChild(helperRows);
+    form.appendChild(makeButton('Add a helper', 'btn btn-small', () => addHelperRow(helperRows, '')));
+
+    const actions = el('div', 'form-actions');
+    const save = el('button', 'btn btn-primary', 'Save roster');
+    save.type = 'submit';
+    actions.appendChild(save);
+    form.appendChild(actions);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      save.disabled = true;
+      try {
+        await api('PUT', '/api/admin/roster', {
+          title: title.value,
+          date: date.value,
+          items: Array.from(rows.querySelectorAll('.roster-row')).map((row) => ({
+            role: row.querySelector('.rs-role').value,
+            name: row.querySelector('.rs-name').value
+          })),
+          helpers: Array.from(helperRows.querySelectorAll('.rs-helper')).map((input) => input.value)
+        });
+        showMessage('Saved. The roster on the home page is updated.', 'success');
+      } catch (err) {
+        showMessage(err.message, 'error');
+      } finally {
+        save.disabled = false;
+      }
+    });
+    root.appendChild(form);
+  }
   // ---------- Tab events ----------
   document.addEventListener('panel:tab', (event) => {
     if (!me) return;
@@ -669,6 +858,7 @@
     if (name === 'notifications') loadNotifications();
     else if (name === 'requests') loadRequests();
     else if (name === 'mainverse') loadMainVerse();
+    else if (name === 'roster') loadRoster();
   });
 
   if ('serviceWorker' in navigator) {

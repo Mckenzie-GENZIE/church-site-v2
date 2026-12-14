@@ -1833,6 +1833,38 @@
   if (year) year.textContent = String(new Date().getFullYear());
 
   initTheme();
+    function loadRoster() {
+    const section = $('roster');
+    if (!section) return;
+    request('GET', '/api/public/roster')
+      .then((data) => {
+        const items = (data.items || []).filter((row) => row.name);
+        const helpers = data.helpers || [];
+        if (!items.length && !helpers.length) {
+          section.hidden = true;
+          return;
+        }
+        $('roster-title').textContent = data.title;
+        $('roster-date').textContent = data.date;
+        $('roster-date').hidden = !data.date;
+        const list = $('roster-list');
+        list.textContent = '';
+        items.forEach((row) => {
+          const line = el('div', 'roster-line');
+          line.appendChild(el('span', 'roster-role', row.role + ':'));
+          line.appendChild(el('span', 'roster-name', row.name));
+          list.appendChild(line);
+        });
+        const names = $('roster-helper-names');
+        names.textContent = '';
+        helpers.forEach((name) => names.appendChild(el('p', 'roster-helper', name)));
+        $('roster-helpers').hidden = !helpers.length;
+        section.hidden = false;
+      })
+      .catch(() => {
+        section.hidden = true;
+      });
+  }
   initLanguage();
   initMenu();
   initScrollUi();
@@ -1842,6 +1874,7 @@
 
    if (PAGE === 'home') {
     loadVerseOfDay();
+        loadRoster();
     loadImportant();
     loadChurchInfo();
     loadEvangelist();

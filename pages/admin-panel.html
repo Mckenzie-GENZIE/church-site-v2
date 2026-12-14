@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/panel/panel.css">
    <script src="/panel/panel.js" defer></script>
   <script src="/panel/panel-extra.js" defer></script>
+  <script src="/panel/mobile.js" defer></script>
   <link rel="manifest" href="/panel/manifest.webmanifest">
   <meta name="theme-color" content="#0f4d2e">
   <link rel="apple-touch-icon" href="/images/logo.png">
@@ -46,6 +47,7 @@
         <button class="tab-button" type="button" data-tab="sermons">Sermons</button>
         <button class="tab-button" type="button" data-tab="verses">Bible Verses</button>
                <button class="tab-button" type="button" data-tab="events">Events</button>
+                       <button class="tab-button" type="button" data-tab="roster">Sunday Roster</button>
         <button class="tab-button" type="button" data-tab="ministries">Ministry Pages</button>
         <button class="tab-button" type="button" data-tab="evangelist" hidden>Evangelist Profile</button>
         <button class="tab-button" type="button" data-tab="churchinfo" hidden>Church History</button>
@@ -55,6 +57,7 @@
         </button>
         <button class="tab-button" type="button" data-tab="activity" id="tab-button-activity" hidden>Activity Log</button>
         <button class="tab-button" type="button" data-tab="password">Change Password</button>
+        <a class="side-link" href="/" target="_blank" rel="noopener">View public site</a>
       </nav>
     </aside>
 
@@ -66,6 +69,7 @@
       <section id="tab-ministries" class="tab-panel" hidden></section>
       <section id="tab-evangelist" class="tab-panel" hidden></section>
       <section id="tab-churchinfo" class="tab-panel" hidden></section>
+            <section id="tab-roster" class="tab-panel" hidden></section>
 
       <!-- OVERVIEW -->
       <section id="tab-overview" class="tab-panel">

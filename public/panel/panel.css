@@ -56,6 +56,7 @@ img { max-width: 100%; display: block; }
 /* ---------- Forms ---------- */
 .form label { display: block; margin-bottom: 14px; font-weight: 600; }
 .form input[type="text"], .form input[type="password"], .form input[type="date"],
+.form input[type="time"], .form input[type="email"], .form input[type="url"], .form input[type="number"],
 .form input[type="file"], .form select, .form textarea {
   display: block; width: 100%; margin-top: 4px; padding: 10px 12px;
   border: 1px solid #b7d3c2; border-radius: 8px; font: inherit; background: #fff; color: var(--text);
@@ -95,7 +96,7 @@ body.signin {
 .back-link { text-align: center; margin: 18px 0 0; }
 
 /* ---------- Dashboard: top bar ---------- */
-.topbar { background: var(--purple-800); color: #fff; position: sticky; top: 0; z-index: 40; }
+.topbar { background: var(--purple-800); color: #fff; position: sticky; top: 0; z-index: 70; }
 .topbar h1 { color: #fff; margin: 0; font-size: 1.4rem; }
 .topbar-inner {
   max-width: 1300px; margin: 0 auto; padding: 12px 20px;
@@ -314,4 +315,59 @@ body.signin {
 }
 .history-row:last-child { border-bottom: 0; }
 .history-row strong { text-align: right; color: var(--purple-700); }
+
+/* ---------- Phone and tablet polish ---------- */
+body { overflow-x: clip; }
+.side-link { display: none; }
+
+@media (max-width: 860px) {
+  .topbar-inner { padding: 8px 12px; gap: 8px; flex-wrap: nowrap; }
+  .sidebar-toggle { width: 42px; height: 42px; margin-left: -6px; }
+  .topbar-title { flex: 1; min-width: 0; }
+  .topbar h1 { font-size: 0.92rem; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .welcome { font-size: 0.8rem; margin: 0; opacity: 0.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-actions { flex: none; flex-wrap: nowrap; align-items: center; gap: 8px; }
+  .topbar-actions .btn, .bell { white-space: nowrap; }
+
+  .sidebar { z-index: 60; padding-top: 74px; overflow-y: auto; overscroll-behavior: contain; }
+  body.sidebar-open::after { content: ""; position: fixed; inset: 0; background: rgba(4, 20, 12, 0.5); z-index: 50; }
+  .tab-button { padding: 13px 16px; }
+  .side-link {
+    display: block; padding: 13px 16px; margin-top: 8px; border-radius: 10px; background: #fff;
+    color: var(--purple-700); font-weight: 600; text-decoration: none; box-shadow: var(--shadow);
+  }
+
+  .card { padding: 16px; }
+  .item { padding: 14px 15px; }
+  .form input[type="text"], .form input[type="password"], .form input[type="date"], .form input[type="time"],
+  .form input[type="email"], .form input[type="url"], .form input[type="number"], .form select, .form textarea { font-size: 16px; }
+  .form-actions .btn { flex: 1 1 auto; text-align: center; }
+  .bulk-bar .hint { flex-basis: 100%; }
 }
+
+@media (max-width: 520px) {
+  .topbar-actions a.btn-light { display: none; }
+  .topbar-actions .btn-light { padding: 6px 12px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { padding: 14px; }
+  .stat .number { font-size: 1.8rem; }
+  .item-head { flex-wrap: wrap; }
+  .item-badges { justify-content: flex-start; }
+  .signin-box { padding: 26px 20px; }
+}
+
+@media (max-width: 360px) {
+  .stat-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 380px) {
+  .topbar h1 { font-size: 0.8rem; }
+  .topbar-actions { gap: 6px; }
+  .topbar-actions .btn-light { padding: 6px 10px; }
+}
+.roster-rows { margin-bottom: 10px; }
+.roster-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.roster-row input { padding: 9px 12px; border: 1px solid #c2d7c9; border-radius: 10px; font: inherit; min-width: 0; }
+.rs-role { flex: 1 1 150px; }
+.rs-name { flex: 2 1 200px; }
+.rs-helper { flex: 1 1 260px; }

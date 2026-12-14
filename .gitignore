@@ -10,3 +10,9 @@ data/church-backup.db
 church-site-v2/
 
 data/church.db*
+
+# Local uploads and database
+uploads/
+data/
+.env.*
+!.env.example

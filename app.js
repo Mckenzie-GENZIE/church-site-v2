@@ -107,9 +107,11 @@ const server = app.listen(PORT, HOST, () => {
   }
 
   // Render: create the Super Admin from the ADMIN_USERNAME / ADMIN_PASSWORD settings.
-  security
+    security
     .ensureEnvSuperAdmin()
     .catch((err) => console.error('Could not create the Super Admin from the settings: ' + err.message))
+    .then(() => security.ensureDefaultAdmins())
+    .catch((err) => console.error('Could not create the default admin accounts: ' + err.message))
     .then(() => {
       const adminCount = db.prepare('SELECT COUNT(*) AS n FROM admins').get().n;
       if (adminCount === 0) {
